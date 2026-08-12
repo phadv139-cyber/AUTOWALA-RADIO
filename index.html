@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WVLF // Night Signal Radio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient background grid + glow, purely decorative -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <main class="console">
+
+    <!-- Station header -->
+    <header class="station-header">
+      <div class="station-id">
+        <span class="station-call">VISHAL AUTO WALA</span>
+        <span class="station-tag">AUTO WALA PLAYLIST</span>
+      </div>
+      <div class="on-air" id="onAirBadge">
+        <span class="on-air-dot"></span>
+        ON AIR
+      </div>
+    </header>
+
+    <!-- Main radio face: dial / artwork + frequency readout -->
+    <section class="radio-face">
+
+      <div class="dial-wrap">
+        <div class="dial-ring" id="dialRing">
+          <img
+            class="cover-art"
+            id="coverArt"
+            src=""
+            alt="Current track cover art"
+          />
+        </div>
+        <div class="dial-tick" aria-hidden="true"></div>
+      </div>
+
+      <div class="readout">
+        <p class="readout-label">NOW TRANSMITTING</p>
+        <h1 class="track-title" id="trackTitle">—</h1>
+        <p class="track-artist" id="trackArtist">—</p>
+
+        <div class="freq-row">
+          <span class="freq-num" id="freqNum">00.0</span>
+          <span class="freq-unit">MHz</span>
+        </div>
+
+        <!-- Audio-reactive visualizer, driven by Web Audio AnalyserNode -->
+        <canvas class="visualizer" id="visualizer" height="64"></canvas>
+
+        <div class="progress-row">
+          <span class="time-elapsed" id="timeElapsed">0:00</span>
+          <div class="progress-track" id="progressTrack">
+            <div class="progress-fill" id="progressFill"></div>
+            <div class="progress-handle" id="progressHandle"></div>
+          </div>
+          <span class="time-duration" id="timeDuration">0:00</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Transport controls, bottom console bar -->
+    <footer class="transport">
+
+      <div class="side-controls">
+        <button class="icon-btn" id="shuffleBtn" title="Shuffle playlist" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M4 5h3.5l7 14H18M4 19h3.5l2.1-4.2M18 5h-3.9l-1.7 3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 3.5L18 5l-2.5 1.5M15.5 20.5L18 19l-2.5-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="main-controls">
+        <button class="transport-btn" id="prevBtn" title="Previous track">
+          <svg viewBox="0 0 24 24"><path d="M6 5v14M18 5L8 12l10 7V5z" fill="currentColor"/></svg>
+        </button>
+
+        <button class="transport-btn play-btn" id="playBtn" title="Play">
+          <svg id="playIcon" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8V4z" fill="currentColor"/></svg>
+          <svg id="pauseIcon" viewBox="0 0 24 24" style="display:none"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>
+        </button>
+
+        <button class="transport-btn" id="nextBtn" title="Next track">
+          <svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l10 7-10 7V5z" fill="currentColor"/></svg>
+        </button>
+      </div>
+
+      <div class="side-controls volume-controls">
+        <svg class="volume-icon" viewBox="0 0 24 24"><path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/></svg>
+        <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="70" />
+      </div>
+
+    </footer>
+
+    <!-- Playlist / channel presets -->
+    <section class="playlist" id="playlist" aria-label="Channel presets">
+      <!-- populated by script.js -->
+    </section>
+
+  </main>
+
+  <audio id="audioPlayer" preload="metadata"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
